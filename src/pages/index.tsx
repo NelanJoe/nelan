@@ -32,7 +32,8 @@ export default function Home() {
           <div>
             <Mascot
               directions="/mascots/cap-directions.webp"
-              reactions="/mascots/cap-reactions.webp" />
+              reactions="/mascots/cap-reactions.webp"
+            />
           </div>
           <div>
             <h2 className="animate-in fade-in text-2xl leading-relaxed font-semibold duration-150">
@@ -78,6 +79,7 @@ export default function Home() {
                     alt={project.title}
                     width={500}
                     height={300}
+                    loading="eager"
                     className="h-full w-full object-cover object-center"
                   />
                 }
