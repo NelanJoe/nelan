@@ -82,6 +82,11 @@
     "description": "Kumpulan proyek yang pernah saya kerjakan."
   },
   "Experiences": {
+    "it_developer": {
+      "title": "IT Developer",
+      "description": "Magang sebagai web developer untuk proyek migrasi versi PHP ke 8.4 selama 3 bulan",
+      "date": "November 2026 - Sekarang"
+    },
     "web_developer": {
       "title": "Web Developer",
       "description": "Magang sebagai pengembang web selama 3 bulan untuk mengambangkan admin dashboard Web Digimax & Performaku",

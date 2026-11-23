@@ -83,6 +83,11 @@
     "description": "A collection of projects I've worked on."
   },
   "Experiences": {
+    "it_developer": {
+      "title": "IT Developer",
+      "description": "Internship as a web developer for 3 migration PHP version to 8.4",
+      "date": "November 2026 - Current"
+    },
     "web_developer": {
       "title": "Web Developer",
       "description": "Internship as a web developer for 3 months to develop admin dashboard for Web Digimax & Performaku",
