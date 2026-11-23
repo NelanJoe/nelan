@@ -180,7 +180,7 @@ export const EXPERIENCES: (Experience & { id: string })[] = [
     id: "it_developer",
     href: "https://www.latiseducation.com/",
     title: "IT Developer",
-    company: "CV Latis Mega Group",
+    company: "PT Latis Tenologi Indonesia",
     description: "Fallback description...",
     date: "November 2026 - Current",
   },
