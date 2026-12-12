@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import {
   MenuIcon,
   HomeIcon,
@@ -26,10 +27,28 @@ import { ModeToggle } from "./mode-toggle";
 
 export default function Header() {
   const isDesktop = useMediaQuery("(min-width: 768px)");
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 24);
+
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/30 backdrop-blur-3xl dark:bg-zinc-900/10">
-      <nav className="mx-auto flex h-20 max-w-3xl items-center justify-between px-4">
+    <header
+      className={`sticky top-4 z-50 mx-auto mt-4 w-[calc(100%-2rem)] transition-all duration-300 ease-out motion-reduce:transition-none ${
+        isScrolled ? "max-w-2xl" : "max-w-3xl"
+      }`}
+    >
+      <nav
+        className={`flex items-center justify-between rounded-2xl border border-black/5 bg-white/70 shadow-sm backdrop-blur-3xl transition-all duration-300 ease-out motion-reduce:transition-none dark:border-white/10 dark:bg-zinc-900/70 ${
+          isScrolled ? "h-14 px-4" : "h-16 px-4"
+        }`}
+      >
         <div className="flex items-center space-x-5">
           <Link href="/">
             <Avatar>
@@ -44,12 +63,10 @@ export default function Header() {
               />
             </Avatar>
           </Link>
-          {isDesktop && <DesktopView hidden={isDesktop ? "flex" : "hidden"} />}
+          {isDesktop && <DesktopView />}
         </div>
         <div className="flex items-center space-x-2">
-          {!isDesktop && (
-            <MobileView hidden={!isDesktop ? "block" : "hidden"} />
-          )}
+          {!isDesktop && <MobileView />}
           <LocaleSwitcher />
           <ModeToggle />
         </div>
@@ -58,11 +75,11 @@ export default function Header() {
   );
 }
 
-const DesktopView = ({ hidden }: { hidden: string }) => {
+const DesktopView = () => {
   const t = useTranslations("Header");
 
   return (
-    <div className={`${hidden} flex h-5 items-center gap-4`}>
+    <div className="flex h-5 items-center gap-4">
       <NavLink href="/">{t("nav.home")}</NavLink>
       <Separator
         orientation="vertical"
@@ -83,11 +100,11 @@ const DesktopView = ({ hidden }: { hidden: string }) => {
   );
 };
 
-const MobileView = ({ hidden }: { hidden: string }) => {
+const MobileView = () => {
   const t = useTranslations("Header");
 
   return (
-    <div className={`${hidden}`}>
+    <div>
       <Drawer>
         <DrawerTrigger asChild>
           <Button variant="ghost" size="icon">

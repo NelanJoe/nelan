@@ -1,18 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
 import type {
-  GetServerSidePropsContext,
+  GetStaticPropsContext,
   GetStaticPaths,
-  InferGetServerSidePropsType,
+  InferGetStaticPropsType,
 } from "next";
 import { allPosts } from "content-collections";
 import { MDXContent } from "@content-collections/mdx/react";
 import { ArrowLeftIcon } from "lucide-react";
-import path from "path";
-import fs from "fs/promises";
 
 import DefaultLayout from "@/layouts/default";
 import { Button } from "@/components/ui/button";
+import { CopyCodeBlock } from "@/components/copy-code-block";
+import { getMessages } from "@/lib/messages";
 
 export const getStaticPaths = (async () => {
   const paths = allPosts.map((post) => ({
@@ -31,19 +31,7 @@ export const getStaticPaths = (async () => {
 export const getStaticProps = async ({
   params,
   locale,
-}: GetServerSidePropsContext) => {
-  const filePath = path.join(process.cwd(), "src", "i8n", `${locale}.json`);
-  const fileContents = await fs.readFile(filePath, "utf8");
-
-  let messages;
-
-  try {
-    messages = JSON.parse(fileContents);
-  } catch (error) {
-    console.error("Error reading translation file:", error);
-    messages = {};
-  }
-
+}: GetStaticPropsContext) => {
   const post = allPosts.find(
     (post) => post.slug === params?.slug && post.locale === locale,
   );
@@ -56,7 +44,7 @@ export const getStaticProps = async ({
 
   return {
     props: {
-      messages,
+      messages: await getMessages(locale),
       post,
     },
   };
@@ -64,7 +52,7 @@ export const getStaticProps = async ({
 
 export default function Post({
   post,
-}: InferGetServerSidePropsType<typeof getStaticProps>) {
+}: InferGetStaticPropsType<typeof getStaticProps>) {
   return (
     <DefaultLayout title={post.title}>
       <section>
@@ -82,18 +70,18 @@ export default function Post({
               {post.title}
             </h2>
           </div>
-          <div className="my-16">
+          <div className="relative my-16 h-96 w-full overflow-hidden rounded-md">
             <Image
               src={post.cover}
-              alt="post-cover"
-              width={200}
-              height={200}
-              className="h-96 w-full rounded-md object-cover"
+              alt={post.title}
+              fill
+              sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)"
+              className="object-cover"
               priority
             />
           </div>
           <article className="prose dark:prose-invert prose-h1:font-bold prose-a:text-blue-600 prose-p:text-justify prose-img:rounded-md prose-headings:underline mx-auto pb-10">
-            <MDXContent code={post.mdx} />
+            <MDXContent code={post.mdx} components={{ pre: CopyCodeBlock }} />
           </article>
         </div>
       </section>

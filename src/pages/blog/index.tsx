@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { allPosts } from "content-collections";
-import type { GetStaticPropsContext, InferGetServerSidePropsType } from "next";
+import type { GetStaticPropsContext, InferGetStaticPropsType } from "next";
 
 import DefaultLayout from "@/layouts/default";
 import Image from "next/image";
+import { getMessages } from "@/lib/messages";
 
 export const getStaticProps = async ({ locale }: GetStaticPropsContext) => {
   const posts = allPosts.filter((post) => post.locale === locale);
@@ -12,14 +13,14 @@ export const getStaticProps = async ({ locale }: GetStaticPropsContext) => {
   return {
     props: {
       posts,
-      messages: (await import(`../../i8n/${locale}.json`)).default,
+      messages: await getMessages(locale),
     },
   };
 };
 
 export default function Blog({
   posts,
-}: InferGetServerSidePropsType<typeof getStaticProps>) {
+}: InferGetStaticPropsType<typeof getStaticProps>) {
   return (
     <DefaultLayout title="Blog">
       <motion.section
@@ -44,14 +45,16 @@ export default function Blog({
               key={post.slug}
               className="group border-muted/0 hover:border-muted/10 hover:bg-muted/50 -mx-2 flex gap-4 rounded-sm p-2 transition-colors duration-150"
             >
-              <Image
-                src={post.cover}
-                alt={post.title}
-                width={80}
-                height={80}
-                priority
-                className="rounded-md grayscale-100 transition-colors duration-150 group-hover:grayscale-0"
-              />
+              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-md">
+                <Image
+                  src={post.cover}
+                  alt={post.title}
+                  fill
+                  sizes="80px"
+                  priority
+                  className="object-cover grayscale-100 transition-colors duration-150 group-hover:grayscale-0"
+                />
+              </div>
               <div>
                 <p>{post.title}</p>
                 <p>{post.summary}</p>

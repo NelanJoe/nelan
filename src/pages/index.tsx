@@ -1,9 +1,7 @@
-import { GetStaticPropsContext } from "next";
+import type { GetStaticPropsContext } from "next";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
-import path from "path";
-import fs from "fs/promises";
 import { Mascot } from "page-mascot";
 
 import DefaultLayout from "@/layouts/default";
@@ -11,6 +9,7 @@ import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import { Button } from "@/components/ui/button";
 import ExperienceCard from "@/components/experience-card";
 import { EXPERIENCES, PROJECTS } from "@/constants";
+import { getMessages } from "@/lib/messages";
 import Image from "next/image";
 
 export default function Home() {
@@ -108,7 +107,7 @@ export default function Home() {
           <div className="relative ml-4">
             <div className="absolute inset-y-0 left-0 border-l-2" />
             {EXPERIENCES.map((experience) => (
-              <ExperienceCard key={experience.title} experience={experience} />
+              <ExperienceCard key={experience.id} experience={experience} />
             ))}
           </div>
         </div>
@@ -118,19 +117,9 @@ export default function Home() {
 }
 
 export async function getStaticProps({ locale }: GetStaticPropsContext) {
-  const filePath = path.join(process.cwd(), "src", "i8n", `${locale}.json`);
-
-  let messages = {};
-  try {
-    const fileContents = await fs.readFile(filePath, "utf8");
-    messages = JSON.parse(fileContents);
-  } catch (error) {
-    console.error(`Error loading messages for locale ${locale}:`, error);
-  }
-
   return {
     props: {
-      messages,
+      messages: await getMessages(locale),
     },
   };
 }

@@ -1,0 +1,71 @@
+---
+title: "5 Tips Menulis Kode yang Lebih Rapi"
+summary: "Kebiasaan sederhana agar kode lebih mudah dibaca, dipahami, dan dirawat."
+cover: "/images/neovim.webp"
+---
+
+Kode yang berjalan belum tentu mudah dipahami. Saat proyek berkembang atau dikerjakan bersama orang lain, kode yang jelas akan lebih mudah diperbaiki dan dikembangkan. Berikut beberapa kebiasaan sederhana yang bisa diterapkan.
+
+### 1. Gunakan nama yang menjelaskan maksudnya
+
+Nama variabel seperti `x` atau `data` tidak memberi banyak konteks. Pilih nama yang menjelaskan isi atau tujuan variabel tersebut.
+
+```ts
+// Kurang jelas
+const d = 7;
+
+// Lebih jelas
+const trialPeriodDays = 7;
+```
+
+Nama yang baik membantu pembaca memahami kode tanpa harus menebak-nebak.
+
+### 2. Buat fungsi dengan satu tanggung jawab
+
+Jika sebuah fungsi melakukan banyak hal sekaligus, pisahkan bagian-bagian yang punya tujuan berbeda. Fungsi yang lebih kecil biasanya lebih mudah diuji dan digunakan kembali.
+
+```ts
+function getDisplayName(firstName: string, lastName: string) {
+  return `${firstName} ${lastName}`.trim();
+}
+```
+
+Pastikan nama fungsi juga menggambarkan hasil atau tindakannya.
+
+### 3. Hindari angka tanpa konteks
+
+Angka yang muncul langsung di tengah logika sering disebut *magic number*. Beri nama pada angka yang memiliki arti khusus.
+
+```ts
+const MAX_LOGIN_ATTEMPTS = 5;
+
+if (failedAttempts >= MAX_LOGIN_ATTEMPTS) {
+  lockAccount();
+}
+```
+
+Dengan begitu, maksud angka tersebut lebih mudah dipahami dan nilainya lebih mudah diubah.
+
+### 4. Tangani kondisi gagal dengan jelas
+
+Jangan menganggap semua proses selalu berhasil. Periksa input dan tangani kegagalan di tempat yang sesuai, supaya masalah tidak berubah menjadi perilaku yang sulit dilacak.
+
+```ts
+function divide(numerator: number, denominator: number) {
+  if (denominator === 0) {
+    throw new Error("Pembagi tidak boleh nol");
+  }
+
+  return numerator / denominator;
+}
+```
+
+Pilih cara penanganan error yang sesuai dengan aplikasi, lalu sampaikan pesan yang berguna saat terjadi kegagalan.
+
+### 5. Format kode secara konsisten
+
+Gunakan formatter dan linter di proyek agar indentasi, tanda baca, dan aturan dasar tetap seragam. Ini mengurangi perdebatan soal gaya dan membantu kita fokus pada logika.
+
+### Penutup
+
+Menulis kode yang rapi bukan berarti harus membuat semuanya rumit atau abstrak. Mulailah dari hal kecil: nama yang jelas, fungsi yang fokus, dan pemeriksaan untuk kasus gagal. Kebiasaan tersebut membuat kode lebih nyaman dibaca hari ini dan lebih mudah dirawat nanti.

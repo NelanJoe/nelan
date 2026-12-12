@@ -3,10 +3,10 @@ import { useLocale } from "next-intl";
 import { Button } from "./ui/button";
 
 
-const LOCALE_LABELS: Record<string, string> = {
+const LOCALE_LABELS: Record<"en" | "id", string> = {
   en: "En",
   id: "Id",
-}
+};
 
 export default function LocaleSwitcher() {
   const locale = useLocale();
@@ -14,17 +14,20 @@ export default function LocaleSwitcher() {
 
   const targetLocale = locale === "id" ? "en" : "id";
 
-  const handleSwith = () => {
+  const handleSwitch = () => {
     const { pathname, query, asPath } = router;
 
     const asPathWithoutLocale = asPath.replace(new RegExp(`^/${locale}`), "") || "";
 
-    router.replace({ pathname, query }, asPathWithoutLocale, { locale: targetLocale, scroll: false })
-  }
+    router.replace({ pathname, query }, asPathWithoutLocale, {
+      locale: targetLocale,
+      scroll: false,
+    });
+  };
 
   return (
     <div>
-      <Button variant="outline" size="sm" onClick={handleSwith}>
+      <Button variant="outline" size="sm" onClick={handleSwitch}>
         {LOCALE_LABELS[targetLocale]}
       </Button>
     </div>

@@ -1,9 +1,7 @@
 import type {
-  Site,
   SocialLink,
   Project,
   Experience,
-  NavigationLink,
 } from "@/types";
 
 const TECH_STACK = {
@@ -25,28 +23,6 @@ const TECH_STACK = {
   DAISY: "DaisyUI",
   RTK: "RTK Query",
 } as const;
-
-export const SITE: Site = {
-  title: "Nelan",
-  description: "Site.description",
-  author: "Nelan",
-  href: "http://localhost:3000",
-};
-
-export const NAV_LINKS: NavigationLink[] = [
-  {
-    href: "/",
-    label: "Navigation.home",
-  },
-  {
-    href: "/blog",
-    label: "Navigation.blog",
-  },
-  {
-    href: "/contact",
-    label: "Navigation.contact",
-  },
-];
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
@@ -76,7 +52,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 // 2. Data Projects
-export const PROJECTS: (Project & { id: string })[] = [
+export const PROJECTS: Project[] = [
   {
     id: "performa",
     title: "Perfomaku",
@@ -175,45 +151,25 @@ export const PROJECTS: (Project & { id: string })[] = [
   },
 ];
 
-export const EXPERIENCES: (Experience & { id: string })[] = [
+export const EXPERIENCES: Experience[] = [
   {
     id: "it_developer",
-    href: "https://www.latiseducation.com/",
-    title: "IT Developer",
     company: "PT Latis Tenologi Indonesia",
-    description: "Fallback description...",
-    date: "November 2026 - Current",
   },
   {
     id: "web_developer",
-    href: "https://digimaxnirankara.com/",
-    title: "Web Developer",
     company: "PT Digimax Daksa Nirankara",
-    description: "Fallback description...",
-    date: "February 2022 - August 2023",
   },
   {
     id: "operational_staff",
-    href: "https://nfacademy.id/",
-    title: "Operational Staff",
     company: "PT Nurul Fikri Cipta Inovasi",
-    description: "Fallback description...",
-    date: "February 2022 - August 2023",
   },
   {
     id: "asdos_bp",
-    href: "https://nurulfikri.ac.id/",
-    title: "Asisstant Lecuturer of Basic Programming",
     company: "Sekolah Tinggi Teknologi Terpadu Nurul Fikri",
-    description: "Fallback description...",
-    date: "March - July 2023",
   },
   {
     id: "asdos_db",
-    href: "https://nurulfikri.ac.id/",
-    title: "Asisstant Lecuturer of Database",
     company: "Sekolah Tinggi Teknologi Terpadu Nurul Fikri",
-    description: "Fallback description...",
-    date: "November 2022 - March 2023",
   },
 ];

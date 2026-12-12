@@ -1,15 +1,3 @@
-export type Site = {
-  title: string;
-  description: string;
-  href: string;
-  author: string;
-};
-
-export type NavigationLink = {
-  href: string;
-  label: string;
-};
-
 export type SocialLink = {
   label: string;
   name: string;
@@ -18,6 +6,7 @@ export type SocialLink = {
 };
 
 export type Project = {
+  id: string;
   title: string;
   description: string;
   cover: string;
@@ -28,9 +17,6 @@ export type Project = {
 };
 
 export type Experience = {
-  href: string;
-  title: string;
+  id: string;
   company: string;
-  description: string;
-  date: string;
 };

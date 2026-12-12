@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { useTranslations } from "next-intl";
-import path from "path";
-import fs from "fs/promises";
 import type { GetStaticPropsContext } from "next";
 
 import DefaultLayout from "@/layouts/default";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyContent } from "@/components/ui/empty";
+import { getMessages } from "@/lib/messages";
 
 export default function Custom404() {
   const t = useTranslations("ErrorPage");
@@ -33,21 +32,9 @@ export default function Custom404() {
 }
 
 export async function getStaticProps({ locale }: GetStaticPropsContext) {
-  try {
-    const filePath = path.join(process.cwd(), "src", "i8n", `${locale}.json`);
-    const fileContents = await fs.readFile(filePath, "utf8");
-    const messages = JSON.parse(fileContents);
-
-    return {
-      props: {
-        messages,
-      },
-    };
-  } catch (error) {
-    return {
-      props: {
-        messages: {},
-      },
-    };
-  }
+  return {
+    props: {
+      messages: await getMessages(locale),
+    },
+  };
 }

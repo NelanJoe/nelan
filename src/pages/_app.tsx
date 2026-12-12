@@ -25,9 +25,9 @@ export default function App({ Component, pageProps }: AppProps) {
         enableSystem
         disableTransitionOnChange
       >
-        <main className={`${geist.className} antialiased`}>
+        <div className={`${geist.className} antialiased`}>
           <Component {...pageProps} />
-        </main>
+        </div>
       </ThemeProvider>
     </NextIntlClientProvider>
   );

@@ -1,0 +1,71 @@
+---
+title: "5 Tips for Writing Cleaner Code"
+summary: "Simple habits that make your code easier to read, understand, and maintain."
+cover: "/images/neovim.webp"
+---
+
+Working code is not always easy to understand. As a project grows or more people work on it, clear code becomes easier to fix and extend. Here are a few simple habits you can put into practice.
+
+### 1. Choose names that explain intent
+
+Variable names like `x` or `data` do not provide much context. Choose names that describe what a variable contains or what it is used for.
+
+```ts
+// Less clear
+const d = 7;
+
+// Clearer
+const trialPeriodDays = 7;
+```
+
+Good names help readers understand the code without having to guess.
+
+### 2. Give each function one responsibility
+
+When a function does too many things at once, split it into smaller parts with distinct purposes. Smaller functions are usually easier to test and reuse.
+
+```ts
+function getDisplayName(firstName: string, lastName: string) {
+  return `${firstName} ${lastName}`.trim();
+}
+```
+
+Make sure the function's name describes its result or action.
+
+### 3. Avoid numbers without context
+
+Numbers written directly into logic are often called *magic numbers*. Give a name to numbers that have a specific meaning.
+
+```ts
+const MAX_LOGIN_ATTEMPTS = 5;
+
+if (failedAttempts >= MAX_LOGIN_ATTEMPTS) {
+  lockAccount();
+}
+```
+
+This makes the meaning clearer and the value easier to change.
+
+### 4. Handle failure cases explicitly
+
+Do not assume every operation will always succeed. Validate input and handle failures where they belong, so problems do not turn into behavior that is difficult to trace.
+
+```ts
+function divide(numerator: number, denominator: number) {
+  if (denominator === 0) {
+    throw new Error("Denominator cannot be zero");
+  }
+
+  return numerator / denominator;
+}
+```
+
+Choose an error-handling approach that fits your application, and provide a useful message when something fails.
+
+### 5. Format code consistently
+
+Use a formatter and linter to keep indentation, punctuation, and basic rules consistent across the project. This reduces debates about style and helps everyone focus on the logic.
+
+### Conclusion
+
+Writing clean code does not mean making everything complicated or overly abstract. Start with small things: clear names, focused functions, and checks for failure cases. These habits make code easier to read today and easier to maintain later.

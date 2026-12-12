@@ -1,5 +1,3 @@
-import path from "path";
-import fs from "fs/promises";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -9,6 +7,7 @@ import { useTranslations } from "next-intl";
 import DefaultLayout from "@/layouts/default";
 import { Badge } from "@/components/ui/badge";
 import { PROJECTS } from "@/constants";
+import { getMessages } from "@/lib/messages";
 
 export default function ProjectsPage() {
   const tPage = useTranslations("ProjectsPage");
@@ -33,9 +32,9 @@ export default function ProjectsPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-1 lg:grid-cols-2">
-          {PROJECTS.map((project, index) => (
+          {PROJECTS.map((project) => (
             <Link
-              key={project.id || index}
+              key={project.id}
               href={project.href}
               target="_blank"
               className="group space-y-4 overflow-hidden rounded-md shadow-lg transition-all duration-150 ease-in-out hover:outline-1"
@@ -80,16 +79,9 @@ export default function ProjectsPage() {
 }
 
 export async function getStaticProps({ locale }: GetStaticPropsContext) {
-  try {
-    const filePath = path.join(process.cwd(), "src", "i8n", `${locale}.json`);
-    const fileContents = await fs.readFile(filePath, "utf8");
-    const messages = JSON.parse(fileContents);
-
-    return {
-      props: { messages },
-    };
-  } catch (error) {
-    console.error("Error loading localization:", error);
-    return { props: { messages: {} } };
-  }
+  return {
+    props: {
+      messages: await getMessages(locale),
+    },
+  };
 }

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 export default function ExperienceCard({
   experience,
 }: {
-  experience: Experience & { id: string };
+  experience: Experience;
 }) {
   const t = useTranslations("Experiences");
 

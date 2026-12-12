@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Icon } from "@iconify/react";
-import path from "path";
-import fs from "fs/promises";
 import type { GetStaticPropsContext } from "next";
 import { useTranslations } from "next-intl";
 
 import { SOCIAL_LINKS } from "@/constants";
 import DefaultLayout from "@/layouts/default";
+import { getMessages } from "@/lib/messages";
 
 export default function Contact() {
   const t = useTranslations("ContactPage");
@@ -51,18 +50,9 @@ export default function Contact() {
 }
 
 export async function getStaticProps({ locale }: GetStaticPropsContext) {
-  try {
-    const filePath = path.join(process.cwd(), "src", "i8n", `${locale}.json`);
-    const fileContents = await fs.readFile(filePath, "utf8");
-    const messages = JSON.parse(fileContents);
-
-    return {
-      props: {
-        messages,
-      },
-    };
-  } catch (error) {
-    console.error("Error loading localization:", error);
-    return { props: { messages: {} } };
-  }
+  return {
+    props: {
+      messages: await getMessages(locale),
+    },
+  };
 }
