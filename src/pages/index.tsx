@@ -31,8 +31,8 @@ export default function Home() {
         <div className="space-y-5">
           <div>
             <Mascot
-              directions="/mascots/cap-directions.webp"
-              reactions="/mascots/cap-reactions.webp"
+              directions="/mascots/cap-directions.png"
+              reactions="/mascots/cap-reactions.png"
             />
           </div>
           <div>
