@@ -40,8 +40,10 @@
   "Index": {
     "meta_title": "Home",
     "name": "Nelan",
-    "tagline": "Full Stack Web Developer based in Indonesia",
-    "about": "I'm a <highlight>Full Stack Web Developer</highlight> based in <highlight>Karawang, West Java, Indonesia.</highlight> I develop and maintain web applications using PHP, Laravel, Filament, React.js, TypeScript, REST APIs, and MySQL, with experience in CMS, LMS, API integration, debugging, refactoring, and functional testing.",
+    "tagline": "Full Stack Web Developer | PHP, Laravel, React.js & TypeScript",
+    "resume_download": "Download CV",
+    "resume_download_label": "Download Nelan's CV in PDF format",
+    "about": "I'm a <highlight>Full Stack Web Developer</highlight> based in <highlight>Karawang, West Java, Indonesia.</highlight> I develop and maintain web applications using PHP, Laravel, Filament, React.js, TypeScript, REST APIs, and MySQL, with experience in CMS, LMS, API integration, code refactoring, debugging, and functional testing.",
     "projects_title": "My Projects",
     "see_more": "See more",
     "experience_title": "Work Experience"

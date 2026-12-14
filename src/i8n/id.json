@@ -40,8 +40,10 @@
   "Index": {
     "meta_title": "Beranda",
     "name": "Nelan",
-    "tagline": "Full Stack Web Developer di Indonesia",
-    "about": "Saya adalah <highlight>Full Stack Web Developer</highlight> yang berbasis di <highlight>Karawang, Jawa Barat, Indonesia.</highlight> Saya mengembangkan dan memelihara aplikasi web menggunakan PHP, Laravel, Filament, React.js, TypeScript, REST API, dan MySQL, dengan pengalaman di CMS, LMS, integrasi API, debugging, refactoring, dan functional testing.",
+    "tagline": "Full Stack Web Developer | PHP, Laravel, React.js & TypeScript",
+    "resume_download": "Unduh CV",
+    "resume_download_label": "Unduh CV Nelan dalam format PDF",
+    "about": "Saya adalah <highlight>Full Stack Web Developer</highlight> yang berbasis di <highlight>Karawang, Jawa Barat, Indonesia.</highlight> Saya mengembangkan dan memelihara aplikasi web menggunakan PHP, Laravel, Filament, React.js, TypeScript, REST API, dan MySQL, dengan pengalaman di CMS, LMS, integrasi API, code refactoring, debugging, dan functional testing.",
     "projects_title": "Proyek Saya",
     "see_more": "Lihat selengkapnya",
     "experience_title": "Pengalaman Kerja"

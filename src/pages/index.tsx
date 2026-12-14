@@ -3,6 +3,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { Mascot } from "page-mascot";
+import { DownloadIcon } from "lucide-react";
 
 import DefaultLayout from "@/layouts/default";
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
@@ -27,30 +28,45 @@ export default function Home() {
         }}
         className="space-y-20 py-10"
       >
-        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-[140px_minmax(0,1fr)] sm:items-center">
+        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-[140px_minmax(0,1fr)] sm:items-start">
           <div className="sm:row-span-2">
             <Mascot
               directions="/mascots/cap-directions.png"
               reactions="/mascots/cap-reactions.png"
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-3">
             <h1 className="animate-in fade-in text-4xl leading-tight font-semibold tracking-tight duration-150 sm:text-5xl">
               {t("name")}
             </h1>
             <p className="text-muted-foreground text-lg font-medium">
               {t("tagline")}
             </p>
+            <p className="text-muted-foreground max-w-2xl text-base leading-7 text-pretty">
+              {t.rich("about", {
+                highlight: (chunks) => (
+                  <span className="bg-underline relative inline-block bg-transparent transition-colors duration-300 before:absolute before:bottom-0 before:left-0 before:h-1 before:w-full before:bg-indigo-500 hover:bg-indigo-200 before:dark:bg-indigo-400">
+                    {chunks}
+                  </span>
+                ),
+              })}
+            </p>
+            <Button
+              variant="outline"
+              size="lg"
+              asChild
+              className="mt-1 h-11 w-fit"
+            >
+              <Link
+                href="/resume/Nelan-CV.pdf"
+                download="Nelan-CV.pdf"
+                aria-label={t("resume_download_label")}
+              >
+                <DownloadIcon aria-hidden="true" />
+                {t("resume_download")}
+              </Link>
+            </Button>
           </div>
-          <p className="text-muted-foreground text-base leading-7 text-pretty">
-            {t.rich("about", {
-              highlight: (chunks) => (
-                <span className="bg-underline relative inline-block bg-transparent transition-colors duration-300 before:absolute before:bottom-0 before:left-0 before:h-1 before:w-full before:bg-indigo-500 hover:bg-indigo-200 before:dark:bg-indigo-400">
-                  {chunks}
-                </span>
-              ),
-            })}
-          </p>
         </div>
 
         {/* Projects Section */}
