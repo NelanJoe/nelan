@@ -21,7 +21,7 @@ export const BentoGrid = ({ className, children }: BentoGridProps) => {
   return (
     <div
       className={cn(
-        "mx-auto grid max-w-7xl grid-cols-1 gap-4 md:auto-rows-[22rem] md:grid-cols-3 md:gap-6",
+        "mx-auto grid max-w-7xl grid-cols-1 gap-4 md:auto-rows-[22rem] md:grid-cols-2 md:gap-6",
         className,
       )}
     >
@@ -42,6 +42,7 @@ export const BentoGridItem = ({
     <Link
       href={href}
       target="_blank"
+      rel="noopener noreferrer"
       className={cn(
         "group/bento shadow-input row-span-1 flex h-full flex-col justify-between space-y-2 rounded-xl border border-neutral-200 bg-white p-3 transition duration-200 hover:shadow-xl dark:border-white/20 dark:bg-black dark:shadow-none",
         className,

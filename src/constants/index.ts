@@ -55,12 +55,12 @@ export const SOCIAL_LINKS: SocialLink[] = [
 export const PROJECTS: Project[] = [
   {
     id: "performa",
-    title: "Perfomaku",
-    description: "Admin Page for Performa",
+    title: "Performaku",
+    description: "Healthcare product catalog CMS",
     cover: "/images/performa.webp",
     href: "https://www.performaku.com/",
-    date: "2026",
-    className: "md:col-span-3",
+    date: "January - February 2026",
+    className: "md:col-span-2",
     tags: [TECH_STACK.LARAVEL, TECH_STACK.FILAMENT, TECH_STACK.MYSQL],
   },
   {
@@ -69,8 +69,7 @@ export const PROJECTS: Project[] = [
     description: "Admin Page for Digimax",
     cover: "/images/digimax.webp",
     href: "https://digimaxnirankara.com/",
-    date: "2025",
-    className: "md:col-span-1",
+    date: "December 2025 - January 2026",
     tags: [TECH_STACK.LARAVEL, TECH_STACK.FILAMENT, TECH_STACK.MYSQL],
   },
   {
@@ -80,7 +79,6 @@ export const PROJECTS: Project[] = [
     cover: "/images/wealth-wise.png",
     href: "https://wealth-wise-eight.vercel.app/",
     date: "2024",
-    className: "md:col-span-2",
     tags: [
       TECH_STACK.REACT,
       TECH_STACK.TS,
@@ -97,7 +95,6 @@ export const PROJECTS: Project[] = [
     cover: "/images/sig-app.webp",
     href: "https://github.com/SIG-STT-NF/frontend",
     date: "2024",
-    className: "md:col-span-2",
     tags: [
       TECH_STACK.REACT,
       TECH_STACK.JS,
@@ -114,7 +111,6 @@ export const PROJECTS: Project[] = [
     cover: "/images/forum-app.webp",
     href: "https://forum-app-blond.vercel.app/",
     date: "2024",
-    className: "md:col-span-1",
     tags: [
       TECH_STACK.REACT,
       TECH_STACK.JS,
@@ -129,8 +125,7 @@ export const PROJECTS: Project[] = [
     description: "Massive Open Online Course for helping other",
     cover: "/images/mooc-last-king.webp",
     href: "https://github.com/NelanJoe/final-project-fe-binar",
-    date: "2023",
-    className: "md:col-span-2",
+    date: "January 2024",
     tags: [
       TECH_STACK.REACT,
       TECH_STACK.JS,
@@ -146,7 +141,6 @@ export const PROJECTS: Project[] = [
     cover: "/images/movies-app.png",
     href: "https://sveltekit-movies-app.vercel.app/",
     date: "2023",
-    className: "md:col-span-3",
     tags: [TECH_STACK.SVELTE, TECH_STACK.DAISY],
   },
 ];
@@ -154,22 +148,14 @@ export const PROJECTS: Project[] = [
 export const EXPERIENCES: Experience[] = [
   {
     id: "it_developer",
-    company: "PT Latis Tenologi Indonesia",
+    company: "PT Latis Teknologi Indonesia",
   },
   {
     id: "web_developer",
-    company: "PT Digimax Daksa Nirankara",
+    company: "PT Agromina Biotech International",
   },
   {
     id: "operational_staff",
     company: "PT Nurul Fikri Cipta Inovasi",
-  },
-  {
-    id: "asdos_bp",
-    company: "Sekolah Tinggi Teknologi Terpadu Nurul Fikri",
-  },
-  {
-    id: "asdos_db",
-    company: "Sekolah Tinggi Teknologi Terpadu Nurul Fikri",
   },
 ];

@@ -24,7 +24,7 @@
     },
     "drawer": {
       "title": "Menu",
-      "role": "Pengembang Frontend",
+      "role": "Full Stack Web Developer",
       "close": "Tutup"
     }
   },
@@ -40,8 +40,8 @@
   "Index": {
     "meta_title": "Beranda",
     "name": "Nelan",
-    "tagline": "Pengembang frontend di Indonesia",
-    "about": "Saya adalah <highlight>pengembang frontend</highlight> yang berbasis di <highlight>Bogor, Indonesia.</highlight> Saya berspesialisasi dalam membangun antarmuka pengguna untuk aplikasi web menggunakan Next.js, React, dan Tailwind CSS.",
+    "tagline": "Full Stack Web Developer di Indonesia",
+    "about": "Saya adalah <highlight>Full Stack Web Developer</highlight> yang berbasis di <highlight>Karawang, Jawa Barat, Indonesia.</highlight> Saya mengembangkan dan memelihara aplikasi web menggunakan PHP, Laravel, Filament, React.js, TypeScript, REST API, dan MySQL, dengan pengalaman di CMS, LMS, integrasi API, debugging, refactoring, dan functional testing.",
     "projects_title": "Proyek Saya",
     "see_more": "Lihat selengkapnya",
     "experience_title": "Pengalaman Kerja"
@@ -49,11 +49,11 @@
   "Projects": {
     "performa": {
       "title": "Performaku",
-      "description": "Dashboard Admin untuk Performa"
+      "description": "CMS katalog produk alat kesehatan untuk klinik dan rumah sakit"
     },
     "digimax": {
       "title": "Digimax Nirankara",
-      "description": "Dashboard Admin untuk Digimax Nirankara"
+      "description": "Website CMS pengadaan produk percetakan dan ATK"
     },
     "wealth_wise": {
       "title": "Wealth Wise",
@@ -69,7 +69,7 @@
     },
     "mooc_last_king": {
       "title": "MOOC Last King Academy",
-      "description": "Kursus Online Terbuka Masif untuk membantu sesama"
+      "description": "Platform LMS dengan kursus, video pembelajaran, materi interaktif, dan sistem notifikasi"
     },
     "movieflix": {
       "title": "Movieflix",
@@ -84,28 +84,18 @@
   "Experiences": {
     "it_developer": {
       "title": "IT Developer",
-      "description": "Magang sebagai web developer untuk proyek migrasi versi PHP ke 8.4 selama 3 bulan",
+      "description": "Melakukan modernisasi aplikasi melalui migrasi PHP 7.4 ke 8.4, audit codebase, pengelolaan dependency, refactoring, debugging, functional testing, UAT, deployment planning, dan dokumentasi teknis.",
       "date": "November 2026 - Sekarang"
     },
     "web_developer": {
-      "title": "Web Developer",
-      "description": "Magang sebagai pengembang web selama 3 bulan untuk mengambangkan admin dashboard Web Digimax & Performaku",
+      "title": "IT Backend Developer",
+      "description": "Mengembangkan dan memelihara website Performaku serta Digimax menggunakan Laravel dan MySQL/MariaDB, mengimplementasikan fitur baru, debugging, pemeliharaan kode, integrasi frontend, dan peningkatan keamanan backend.",
       "date": "Desember 2025 - Februari 2026"
     },
     "operational_staff": {
       "title": "Staf Operasional",
-      "description": "Bekerja sebagai administrator Zoom untuk kelas Kampus Merdeka, Mengelola kelas Umum & Privat, Mengelola tautan kehadiran untuk mentee program Kampus Merdeka, Memelihara, membuat & mengelola sertifikat untuk mentee program Kampus Merdeka, Membantu pengajar ketika ada masalah di dalam atau di luar kelas.",
+      "description": "Mengelola administrasi digital dan operasional program pembelajaran Kampus Merdeka, memberikan technical support untuk kegiatan pembelajaran daring, serta berkolaborasi menggunakan Trello.",
       "date": "Februari 2022 - Agustus 2023"
-    },
-    "asdos_bp": {
-      "title": "Asisten Dosen Pemrograman Dasar",
-      "description": "Mengajarkan Dasar-dasar Pemrograman menggunakan bahasa Python untuk meningkatkan pemahaman mahasiswa tentang pemecahan masalah, memberikan latihan praktis, dan menjelaskan konsep kunci dengan cara yang mudah dipahami. Membagikan tips dan trik efektif untuk belajar pemrograman dasar, meningkatkan motivasi dan retensi belajar mahasiswa sebesar 50% dalam tiga bulan, dengan memberikan saran yang mudah diikuti, analogi sehari-hari, dan menyusun panduan belajar yang terstruktur.",
-      "date": "Maret - Juli 2023"
-    },
-    "asdos_db": {
-      "title": "Asisten Dosen Basis Data",
-      "description": "Mengajar mata kuliah basis data untuk meningkatkan pemahaman mahasiswa tentang manajemen data dengan menyampaikan materi, memberikan latihan praktis, dan menjelaskan konsep kunci. Membagikan tips dan trik efektif untuk pembelajaran, meningkatkan motivasi dan retensi belajar mahasiswa sebesar 50% dalam tiga bulan, dengan memberikan saran yang mudah diikuti, analogi sehari-hari, dan menyusun panduan belajar yang terstruktur.",
-      "date": "November 2022 - Maret 2023"
     }
   },
   "ContactPage": {

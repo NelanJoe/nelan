@@ -27,30 +27,30 @@ export default function Home() {
         }}
         className="space-y-20 py-10"
       >
-        <div className="space-y-5">
-          <div>
+        <div className="grid gap-x-8 gap-y-6 sm:grid-cols-[140px_minmax(0,1fr)] sm:items-center">
+          <div className="sm:row-span-2">
             <Mascot
               directions="/mascots/cap-directions.png"
               reactions="/mascots/cap-reactions.png"
             />
           </div>
-          <div>
-            <h2 className="animate-in fade-in text-2xl leading-relaxed font-semibold duration-150">
+          <div className="space-y-2">
+            <h1 className="animate-in fade-in text-4xl leading-tight font-semibold tracking-tight duration-150 sm:text-5xl">
               {t("name")}
-            </h2>
-            <p>{t("tagline")}</p>
-          </div>
-          <div>
-            <p className="leading-relaxed">
-              {t.rich("about", {
-                highlight: (chunks) => (
-                  <span className="bg-underline relative inline-block bg-transparent transition-colors duration-300 before:absolute before:bottom-0 before:left-0 before:h-1 before:w-full before:bg-indigo-500 hover:bg-indigo-200 before:dark:bg-indigo-400">
-                    {chunks}
-                  </span>
-                ),
-              })}
+            </h1>
+            <p className="text-muted-foreground text-lg font-medium">
+              {t("tagline")}
             </p>
           </div>
+          <p className="text-muted-foreground text-base leading-7 text-pretty">
+            {t.rich("about", {
+              highlight: (chunks) => (
+                <span className="bg-underline relative inline-block bg-transparent transition-colors duration-300 before:absolute before:bottom-0 before:left-0 before:h-1 before:w-full before:bg-indigo-500 hover:bg-indigo-200 before:dark:bg-indigo-400">
+                  {chunks}
+                </span>
+              ),
+            })}
+          </p>
         </div>
 
         {/* Projects Section */}
