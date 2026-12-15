@@ -10,6 +10,21 @@ Untuk production, tetapkan `NEXT_PUBLIC_SITE_URL` ke URL utama situs (contoh:
 variabel tersebut tidak diisi. Development lokal menggunakan
 `http://localhost:3000`.
 
+## CI/CD
+
+GitHub Actions menjalankan lint, test, dan production build pada setiap pull
+request dan push ke `main`. Push yang berhasil ke `main` akan menjalankan
+production deploy ke Netlify; deploy juga dapat dijalankan manual dari tab
+Actions pada branch `main`.
+
+Tambahkan konfigurasi berikut di **Settings → Secrets and variables → Actions**
+untuk mengaktifkan deploy:
+
+- Secret `NETLIFY_AUTH_TOKEN`: personal access token Netlify.
+- Secret `NETLIFY_SITE_ID`: Site ID dari pengaturan situs Netlify.
+- Variable `NEXT_PUBLIC_SITE_URL`: URL publik utama situs, misalnya
+  `https://portfolio.example.com`.
+
 ## Git hooks
 
 Lefthook menjalankan ESLint untuk file JavaScript/TypeScript yang di-stage saat
