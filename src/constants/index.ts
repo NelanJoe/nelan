@@ -76,7 +76,7 @@ export const PROJECTS: Project[] = [
     id: "wealth_wise",
     title: "Wealth Wise",
     description: "Financial Tracker App",
-    cover: "/images/wealth-wise.png",
+    cover: "/images/wealth-wise.webp",
     href: "https://wealth-wise-eight.vercel.app/",
     date: "2024",
     tags: [
@@ -138,7 +138,7 @@ export const PROJECTS: Project[] = [
     id: "movieflix",
     title: "Movieflix",
     description: "Movies app",
-    cover: "/images/movies-app.png",
+    cover: "/images/movies-app.webp",
     href: "https://sveltekit-movies-app.vercel.app/",
     date: "2023",
     tags: [TECH_STACK.SVELTE, TECH_STACK.DAISY],
