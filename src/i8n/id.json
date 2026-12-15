@@ -30,16 +30,20 @@
     }
   },
   "LocaleSwitcher": {
-    "label": "id"
+    "label": "Pilih bahasa",
+    "en": "Bahasa Inggris",
+    "id": "Bahasa Indonesia"
   },
   "Theme": {
-    "toggle": "Ubah tema",
+    "toggle": "Pilih tema warna",
+    "label": "Tampilan",
     "light": "Terang",
     "dark": "Gelap",
     "system": "Sistem"
   },
   "Index": {
     "meta_title": "Beranda",
+    "meta_description": "Full Stack Web Developer di Karawang, Jawa Barat, Indonesia. Saya membangun dan memelihara aplikasi web menggunakan PHP, Laravel, React.js, TypeScript, REST API, dan MySQL.",
     "name": "Nelan",
     "tagline": "Full Stack Web Developer | PHP, Laravel, React.js & TypeScript",
     "resume_download": "Unduh CV",

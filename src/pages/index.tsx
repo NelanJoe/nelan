@@ -40,7 +40,7 @@ export default function Home() {
   return (
     <DefaultLayout
       title={t("meta_title")}
-      description={t("about").replace(/<[^>]*>/g, "")}
+      description={t("meta_description")}
       jsonLd={personJsonLd}
     >
       <motion.section

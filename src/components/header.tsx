@@ -110,10 +110,11 @@ const MobileView = () => {
           <Button
             variant="ghost"
             size="icon"
+            className="size-9 rounded-xl border border-border/70 bg-background/80 shadow-sm transition-colors hover:bg-accent"
             aria-label={t("drawer.open")}
             aria-haspopup="dialog"
           >
-            <MenuIcon className="size-6" aria-hidden="true" />
+            <MenuIcon className="size-5" aria-hidden="true" />
           </Button>
         </DrawerTrigger>
         <DrawerContent>
