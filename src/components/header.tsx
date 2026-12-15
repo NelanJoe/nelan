@@ -107,8 +107,13 @@ const MobileView = () => {
     <div>
       <Drawer>
         <DrawerTrigger asChild>
-          <Button variant="ghost" size="icon">
-            <MenuIcon className="size-6" />
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={t("drawer.open")}
+            aria-haspopup="dialog"
+          >
+            <MenuIcon className="size-6" aria-hidden="true" />
           </Button>
         </DrawerTrigger>
         <DrawerContent>

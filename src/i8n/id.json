@@ -25,6 +25,7 @@
     "drawer": {
       "title": "Menu",
       "role": "Full Stack Web Developer",
+      "open": "Buka menu navigasi",
       "close": "Tutup"
     }
   },
