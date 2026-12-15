@@ -56,8 +56,8 @@ export default function Home() {
         <div className="grid gap-x-8 gap-y-6 sm:grid-cols-[140px_minmax(0,1fr)] sm:items-start">
           <div className="sm:row-span-2">
             <Mascot
-              directions="/mascots/cap-directions.png"
-              reactions="/mascots/cap-reactions.png"
+              directions="/mascots/cap-directions.webp"
+              reactions="/mascots/cap-reactions.webp"
             />
           </div>
           <div className="space-y-3">
