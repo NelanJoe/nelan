@@ -13,6 +13,7 @@ import DefaultLayout from "@/layouts/default";
 import { Button } from "@/components/ui/button";
 import { CopyCodeBlock } from "@/components/copy-code-block";
 import { getMessages } from "@/lib/messages";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const getStaticPaths = (async () => {
   const paths = allPosts.map((post) => ({
@@ -53,8 +54,33 @@ export const getStaticProps = async ({
 export default function Post({
   post,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
+  const siteUrl = getSiteUrl();
+  const articleUrl = new URL(
+    `${post.locale === "en" ? "" : `/${post.locale}`}/blog/${post.slug}`,
+    siteUrl,
+  ).toString();
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.summary,
+    image: new URL(post.cover, siteUrl).toString(),
+    mainEntityOfPage: articleUrl,
+    author: {
+      "@type": "Person",
+      name: "Nelan",
+      url: siteUrl,
+    },
+  };
+
   return (
-    <DefaultLayout title={post.title}>
+    <DefaultLayout
+      title={post.title}
+      description={post.summary}
+      image={post.cover}
+      type="article"
+      jsonLd={articleJsonLd}
+    >
       <section>
         <div className="my-10 px-4.5">
           <Button variant="link" asChild size="sm">

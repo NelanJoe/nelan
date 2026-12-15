@@ -6,6 +6,7 @@ import type { GetStaticPropsContext, InferGetStaticPropsType } from "next";
 import DefaultLayout from "@/layouts/default";
 import Image from "next/image";
 import { getMessages } from "@/lib/messages";
+import { useTranslations } from "next-intl";
 
 export const getStaticProps = async ({ locale }: GetStaticPropsContext) => {
   const posts = allPosts.filter((post) => post.locale === locale);
@@ -21,8 +22,17 @@ export const getStaticProps = async ({ locale }: GetStaticPropsContext) => {
 export default function Blog({
   posts,
 }: InferGetStaticPropsType<typeof getStaticProps>) {
+  const t = useTranslations("Navigation");
+  const description =
+    posts.length > 0
+      ? posts.map((post) => post.summary).join(" ")
+      : "Nelan's development articles";
+
   return (
-    <DefaultLayout title="Blog">
+    <DefaultLayout
+      title={t("blog")}
+      description={description.slice(0, 160)}
+    >
       <motion.section
         initial={{ opacity: 0, y: -10 }}
         whileInView={{ opacity: 1, y: 0 }}

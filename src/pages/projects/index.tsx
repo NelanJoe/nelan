@@ -14,7 +14,10 @@ export default function ProjectsPage() {
   const tProjects = useTranslations("Projects");
 
   return (
-    <DefaultLayout title={tPage("meta_title")}>
+    <DefaultLayout
+      title={tPage("meta_title")}
+      description={tPage("description")}
+    >
       <motion.section
         initial={{ opacity: 0, y: -10 }}
         whileInView={{ opacity: 1, y: 0 }}

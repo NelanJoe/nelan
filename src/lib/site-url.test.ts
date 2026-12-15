@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { getCanonicalUrl, resolveSiteUrl } from "./site-url";
+import {
+  getAlternateUrls,
+  getCanonicalUrl,
+  resolveSiteUrl,
+} from "./site-url";
 
 describe("resolveSiteUrl", () => {
   it("prefers an explicit site URL and returns its origin", () => {
@@ -74,5 +78,19 @@ describe("getCanonicalUrl", () => {
         "en",
       ),
     ).toBe("https://portfolio.example.com/id/blog/clean-code-tips");
+  });
+});
+
+describe("getAlternateUrls", () => {
+  it("returns default and localized URLs", () => {
+    expect(
+      getAlternateUrls(
+        "https://portfolio.example.com",
+        "/id/blog/clean-code-tips",
+      ),
+    ).toEqual({
+      id: "https://portfolio.example.com/id/blog/clean-code-tips",
+      en: "https://portfolio.example.com/blog/clean-code-tips",
+    });
   });
 });

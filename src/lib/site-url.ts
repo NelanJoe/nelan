@@ -57,3 +57,25 @@ export function getCanonicalUrl(
 
   return new URL(localizedPath, siteUrl).toString();
 }
+
+export function getAlternateUrls(
+  siteUrl: string,
+  asPath: string,
+  locales: readonly string[] = ["id", "en"],
+  defaultLocale = "en",
+): Record<string, string> {
+  const pathname = asPath.split(/[?#]/, 1)[0] || "/";
+  const unlocalizedPath = pathname.replace(/^\/(id|en)(?=\/|$)/, "") || "/";
+
+  return Object.fromEntries(
+    locales.map((locale) => [
+      locale,
+      new URL(
+        locale === defaultLocale
+          ? unlocalizedPath
+          : `/${locale}${unlocalizedPath === "/" ? "" : unlocalizedPath}`,
+        siteUrl,
+      ).toString(),
+    ]),
+  );
+}

@@ -12,12 +12,37 @@ import ExperienceCard from "@/components/experience-card";
 import { EXPERIENCES, PROJECTS } from "@/constants";
 import { getMessages } from "@/lib/messages";
 import Image from "next/image";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default function Home() {
   const t = useTranslations("Index");
+  const siteUrl = getSiteUrl();
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Nelan",
+    url: siteUrl,
+    image: new URL("/logo.svg", siteUrl).toString(),
+    jobTitle: "Full Stack Web Developer",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Karawang",
+      addressRegion: "West Java",
+      addressCountry: "Indonesia",
+    },
+    sameAs: [
+      "https://github.com/nelanjoe",
+      "https://www.linkedin.com/in/nelan17/",
+      "https://www.instagram.com/nelan_17",
+    ],
+  };
 
   return (
-    <DefaultLayout title={t("meta_title")}>
+    <DefaultLayout
+      title={t("meta_title")}
+      description={t("about").replace(/<[^>]*>/g, "")}
+      jsonLd={personJsonLd}
+    >
       <motion.section
         initial={{ opacity: 0, y: -10 }}
         whileInView={{ opacity: 1, y: 0 }}

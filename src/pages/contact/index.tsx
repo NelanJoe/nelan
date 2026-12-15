@@ -13,7 +13,10 @@ export default function Contact() {
   const tSocials = useTranslations("Socials");
 
   return (
-    <DefaultLayout title={t("meta_title")}>
+    <DefaultLayout
+      title={t("meta_title")}
+      description={t("description")}
+    >
       <motion.section
         initial={{ opacity: 0, y: -10 }}
         whileInView={{ opacity: 1, y: 0 }}
