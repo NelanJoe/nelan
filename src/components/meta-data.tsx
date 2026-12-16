@@ -1,11 +1,7 @@
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { useTranslations } from "next-intl";
-import {
-  getAlternateUrls,
-  getCanonicalUrl,
-  getSiteUrl,
-} from "@/lib/site-url";
+import { getAlternateUrls, getCanonicalUrl, getSiteUrl } from "@/lib/site-url";
 
 export default function MetaData({
   title,
@@ -37,10 +33,7 @@ export default function MetaData({
     router.locales,
     router.defaultLocale,
   );
-  const imageUrl = new URL(
-    image || "/logo.svg",
-    siteUrl,
-  ).toString();
+  const imageUrl = new URL(image || "/logo.svg", siteUrl).toString();
   const locale = router.locale === "id" ? "id_ID" : "en_US";
 
   return (
@@ -52,12 +45,7 @@ export default function MetaData({
       <link rel="icon" type="image/svg+xml" href="/logo.svg" />
       <link rel="canonical" href={canonicalUrl} />
       {Object.entries(alternateUrls).map(([language, href]) => (
-        <link
-          key={language}
-          rel="alternate"
-          hrefLang={language}
-          href={href}
-        />
+        <link key={language} rel="alternate" hrefLang={language} href={href} />
       ))}
       <link rel="alternate" hrefLang="x-default" href={alternateUrls.en} />
 

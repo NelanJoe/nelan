@@ -13,10 +13,7 @@ export default function Contact() {
   const tSocials = useTranslations("Socials");
 
   return (
-    <DefaultLayout
-      title={t("meta_title")}
-      description={t("description")}
-    >
+    <DefaultLayout title={t("meta_title")} description={t("description")}>
       <motion.section
         initial={{ opacity: 0, y: -10 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -35,9 +32,9 @@ export default function Contact() {
             <Link
               key={link.label}
               href={link.href}
-              className="border-muted dark:hover:bg-muted/50 flex items-center gap-4 rounded-xs border p-2 hover:bg-slate-50/50"
+              className="flex items-center gap-4 rounded-xs border border-muted p-2 hover:bg-slate-50/50 dark:hover:bg-muted/50"
             >
-              <div className="dark:bg-muted rounded-sm bg-slate-200/50 p-3">
+              <div className="rounded-sm bg-slate-200/50 p-3 dark:bg-muted">
                 <Icon icon={link.icon} className="text-slate-500" width={20} />
               </div>
               <div className="flex flex-col">

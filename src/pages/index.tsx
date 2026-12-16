@@ -61,13 +61,13 @@ export default function Home() {
             />
           </div>
           <div className="space-y-3">
-            <h1 className="animate-in fade-in text-4xl leading-tight font-semibold tracking-tight duration-150 sm:text-5xl">
+            <h1 className="animate-in text-4xl leading-tight font-semibold tracking-tight duration-150 fade-in sm:text-5xl">
               {t("name")}
             </h1>
-            <p className="text-muted-foreground text-lg font-medium">
+            <p className="text-lg font-medium text-muted-foreground">
               {t("tagline")}
             </p>
-            <p className="text-muted-foreground max-w-2xl text-base leading-7 text-pretty">
+            <p className="max-w-2xl text-base leading-7 text-pretty text-muted-foreground">
               {t.rich("about", {
                 highlight: (chunks) => (
                   <span className="bg-underline relative inline-block bg-transparent transition-colors duration-300 before:absolute before:bottom-0 before:left-0 before:h-1 before:w-full before:bg-indigo-500 hover:bg-indigo-200 before:dark:bg-indigo-400">
@@ -128,7 +128,7 @@ export default function Home() {
                     {project.tags?.map((tag, idx) => (
                       <span
                         key={idx}
-                        className="rounded-full border px-2 py-0.5 text-xs text-[10px] font-medium text-neutral-500 dark:text-neutral-400"
+                        className="rounded-full border px-2 py-0.5 text-[10px] text-xs font-medium text-neutral-500 dark:text-neutral-400"
                       >
                         {tag}
                       </span>

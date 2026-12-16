@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  getAlternateUrls,
-  getCanonicalUrl,
-  resolveSiteUrl,
-} from "./site-url";
+import { getAlternateUrls, getCanonicalUrl, resolveSiteUrl } from "./site-url";
 
 describe("resolveSiteUrl", () => {
   it("prefers an explicit site URL and returns its origin", () => {

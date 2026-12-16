@@ -125,7 +125,7 @@ const MobileView = () => {
           </Button>
         </DrawerTrigger>
         <DrawerContent className="max-h-[min(88dvh,42rem)] overflow-y-auto rounded-t-[1.5rem] border-border/70 pb-[env(safe-area-inset-bottom)] shadow-2xl">
-          <DrawerHeader className="flex-row items-center justify-between px-6 pb-3 pt-5 text-left">
+          <DrawerHeader className="flex-row items-center justify-between px-6 pt-5 pb-3 text-left">
             <DrawerTitle className="text-xl">{t("drawer.title")}</DrawerTitle>
             <DrawerClose asChild>
               <Button
@@ -140,7 +140,7 @@ const MobileView = () => {
             </DrawerClose>
           </DrawerHeader>
 
-          <div className="mx-auto w-full max-w-2xl px-6 pb-5 pt-1">
+          <div className="mx-auto w-full max-w-2xl px-6 pt-1 pb-5">
             <div className="mb-5 flex items-center gap-4 rounded-2xl border bg-muted/30 p-4 shadow-sm">
               <Avatar className="size-16 border-2 border-background shadow-sm">
                 <AvatarFallback>Ne</AvatarFallback>
@@ -167,10 +167,7 @@ const MobileView = () => {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <MobileLink
-                href="/"
-                icon={<HomeIcon />}
-              >
+              <MobileLink href="/" icon={<HomeIcon />}>
                 {t("nav.home")}
               </MobileLink>
               <MobileLink
@@ -187,16 +184,13 @@ const MobileView = () => {
               >
                 {t("nav.blog")}
               </MobileLink>
-              <MobileLink
-                href="/contact"
-                icon={<MailIcon />}
-              >
+              <MobileLink href="/contact" icon={<MailIcon />}>
                 {t("nav.contact")}
               </MobileLink>
             </div>
 
             <div className="mt-5 flex min-h-14 items-center justify-between gap-4 border-t pt-4">
-              <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
+              <span className="text-sm font-medium tracking-wider text-muted-foreground uppercase">
                 {t("drawer.connect")}
               </span>
               <div className="flex items-center gap-4">
@@ -205,13 +199,9 @@ const MobileView = () => {
                     href={github.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   >
-                    <Icon
-                      icon={github.icon}
-                      width={20}
-                      aria-hidden="true"
-                    />
+                    <Icon icon={github.icon} width={20} aria-hidden="true" />
                     {tSocials("github")}
                   </a>
                 )}
@@ -220,13 +210,9 @@ const MobileView = () => {
                     href={linkedin.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   >
-                    <Icon
-                      icon={linkedin.icon}
-                      width={20}
-                      aria-hidden="true"
-                    />
+                    <Icon icon={linkedin.icon} width={20} aria-hidden="true" />
                     {tSocials("linkedin")}
                   </a>
                 )}
@@ -258,7 +244,7 @@ const MobileLink = ({
       <Link
         href={href}
         aria-current={isActive ? "page" : undefined}
-        className={`group flex min-h-34 flex-col justify-between rounded-2xl border p-4 text-left shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+        className={`group flex min-h-34 flex-col justify-between rounded-2xl border p-4 text-left shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none ${
           isActive
             ? "border-primary/20 bg-accent/70"
             : "border-border bg-background hover:bg-accent/50"
@@ -279,7 +265,7 @@ const MobileLink = ({
             </span>
           ) : (
             <ArrowUpRightIcon
-              className="size-5 text-muted-foreground/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              className="size-5 text-muted-foreground/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
             />
           )}
@@ -288,7 +274,7 @@ const MobileLink = ({
           {children}
           {badge && (
             <ArrowUpRightIcon
-              className="size-5 shrink-0 text-muted-foreground/70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              className="size-5 shrink-0 text-muted-foreground/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
             />
           )}

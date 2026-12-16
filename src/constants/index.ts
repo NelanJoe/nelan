@@ -1,8 +1,4 @@
-import type {
-  SocialLink,
-  Project,
-  Experience,
-} from "@/types";
+import type { SocialLink, Project, Experience } from "@/types";
 
 const TECH_STACK = {
   LARAVEL: "Laravel",

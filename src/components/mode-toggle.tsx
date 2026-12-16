@@ -59,7 +59,7 @@ export function ModeToggle() {
               <DropdownMenuRadioItem
                 key={option}
                 value={option}
-                className="data-[state=checked]:bg-accent min-h-11 cursor-pointer gap-3 rounded-md pr-3 pl-9 data-[state=checked]:font-medium"
+                className="min-h-11 cursor-pointer gap-3 rounded-md pr-3 pl-9 data-[state=checked]:bg-accent data-[state=checked]:font-medium"
               >
                 <Icon className="size-4" aria-hidden="true" />
                 {t(option)}

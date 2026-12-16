@@ -29,7 +29,9 @@ export function parseMessages(locale: string, contents: string): Messages {
   return messagesSchema.parse(parsed);
 }
 
-export async function getMessages(locale: string | undefined): Promise<Messages> {
+export async function getMessages(
+  locale: string | undefined,
+): Promise<Messages> {
   if (!locale) {
     throw new Error("Cannot load translation messages without a locale");
   }

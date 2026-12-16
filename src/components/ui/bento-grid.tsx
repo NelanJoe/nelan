@@ -44,7 +44,7 @@ export const BentoGridItem = ({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "group/bento shadow-input row-span-1 flex h-full flex-col justify-between space-y-2 rounded-xl border border-neutral-200 bg-white p-3 transition duration-200 hover:shadow-xl dark:border-white/20 dark:bg-black dark:shadow-none",
+        "group/bento row-span-1 flex h-full flex-col justify-between space-y-2 rounded-xl border border-neutral-200 bg-white p-3 shadow-input transition duration-200 hover:shadow-xl dark:border-white/20 dark:bg-black dark:shadow-none",
         className,
       )}
     >

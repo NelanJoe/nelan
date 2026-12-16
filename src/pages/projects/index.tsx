@@ -29,7 +29,7 @@ export default function ProjectsPage() {
           <h2 className="text-2xl leading-relaxed font-semibold duration-150">
             {tPage("title")}
           </h2>
-          <p className="text-muted-foreground mt-2 text-sm">
+          <p className="mt-2 text-sm text-muted-foreground">
             {tPage("description")}
           </p>
         </div>

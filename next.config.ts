@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
       nodeEnv: process.env.NODE_ENV,
     }),
   },
-  allowedDevOrigins: ['127.0.0.1'],
+  allowedDevOrigins: ["127.0.0.1"],
   reactStrictMode: true,
   images: {
     remotePatterns: [

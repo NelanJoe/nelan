@@ -92,7 +92,7 @@ export default function Post({
         </div>
         <div className="space-y-4">
           <div>
-            <h2 className="animate-in fade-in text-center text-2xl leading-relaxed font-semibold duration-150">
+            <h2 className="animate-in text-center text-2xl leading-relaxed font-semibold duration-150 fade-in">
               {post.title}
             </h2>
           </div>

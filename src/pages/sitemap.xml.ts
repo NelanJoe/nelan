@@ -14,17 +14,14 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const routes = ["/", "/projects", "/blog", "/contact"];
   const urls = routes.flatMap((route) =>
     ["en", "id"].map((locale) => {
-      const path =
-        locale === "en" ? route : `/id${route === "/" ? "" : route}`;
+      const path = locale === "en" ? route : `/id${route === "/" ? "" : route}`;
       return { locale, path };
     }),
   );
 
   for (const post of allPosts) {
     const path =
-      post.locale === "en"
-        ? `/blog/${post.slug}`
-        : `/id/blog/${post.slug}`;
+      post.locale === "en" ? `/blog/${post.slug}` : `/id/blog/${post.slug}`;
     urls.push({ locale: post.locale, path });
   }
 
@@ -35,13 +32,9 @@ ${urls
   .map(({ locale, path }) => {
     const url = new URL(path, siteUrl).toString();
     const alternateIdPath =
-      locale === "id"
-        ? path
-        : `/id${path === "/" ? "" : path}`;
+      locale === "id" ? path : `/id${path === "/" ? "" : path}`;
     const alternateEnPath =
-      locale === "id"
-        ? path.replace(/^\/id/, "") || "/"
-        : path;
+      locale === "id" ? path.replace(/^\/id/, "") || "/" : path;
 
     return `  <url>
     <loc>${escapeXml(url)}</loc>
@@ -54,7 +47,10 @@ ${urls
 </urlset>`;
 
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
-  res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate");
+  res.setHeader(
+    "Cache-Control",
+    "public, s-maxage=3600, stale-while-revalidate",
+  );
   res.write(xml);
   res.end();
   return { props: {} };
