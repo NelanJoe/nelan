@@ -82,14 +82,14 @@ export default function Home() {
               asChild
               className="mt-1 h-11 w-fit"
             >
-              <Link
+              <a
                 href="/resume/Nelan-CV.pdf"
                 download="Nelan-CV.pdf"
                 aria-label={t("resume_download_label")}
               >
                 <DownloadIcon aria-hidden="true" />
                 {t("resume_download")}
-              </Link>
+              </a>
             </Button>
           </div>
         </div>
