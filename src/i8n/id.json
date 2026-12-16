@@ -26,7 +26,10 @@
       "title": "Menu",
       "role": "Full Stack Web Developer",
       "open": "Buka menu navigasi",
-      "close": "Tutup"
+      "close": "Tutup",
+      "availability": "Terbuka untuk pekerjaan",
+      "notes": "Catatan",
+      "connect": "Terhubung"
     }
   },
   "LocaleSwitcher": {

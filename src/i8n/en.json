@@ -26,7 +26,10 @@
       "title": "Menu",
       "role": "Full Stack Web Developer",
       "open": "Open navigation menu",
-      "close": "Close"
+      "close": "Close",
+      "availability": "Available for work",
+      "notes": "Notes",
+      "connect": "Connect"
     }
   },
   "LocaleSwitcher": {
