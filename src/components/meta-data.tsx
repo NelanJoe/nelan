@@ -1,3 +1,4 @@
+// biome-ignore-all lint/security/noDangerouslySetInnerHtml: JSON-LD is serialized and escapes "<" before embedding.
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { useTranslations } from "next-intl";
@@ -71,7 +72,9 @@ export default function MetaData({
       {jsonLd ? (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
       ) : null}
     </Head>

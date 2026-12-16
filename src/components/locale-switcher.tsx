@@ -24,6 +24,7 @@ export default function LocaleSwitcher() {
   };
 
   return (
+    // biome-ignore lint/a11y/useSemanticElements: This labeled group contains toggle buttons, not form controls.
     <div
       role="group"
       aria-label={t("label")}

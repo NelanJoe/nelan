@@ -15,7 +15,7 @@
   },
   "linter": {
     "rules": {
-      "preset": "none",
+      "preset": "recommended",
       "nursery": {
         "useTailwindSortedClasses": "error"
       }

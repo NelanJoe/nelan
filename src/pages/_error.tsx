@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { NextPageContext } from "next";
+import type { NextPageContext } from "next";
 import { Icon } from "@iconify/react";
 import DefaultLayout from "@/layouts/default";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyContent } from "@/components/ui/empty";
 
-export default function Error({ statusCode }: { statusCode?: number }) {
+export default function ErrorPage({ statusCode }: { statusCode?: number }) {
   return (
     <DefaultLayout title={`${statusCode} - Error`}>
       <Empty>
@@ -32,7 +32,7 @@ export default function Error({ statusCode }: { statusCode?: number }) {
   );
 }
 
-Error.getInitialProps = ({ res, err }: NextPageContext) => {
+ErrorPage.getInitialProps = ({ res, err }: NextPageContext) => {
   const statusCode = res ? res.statusCode : err ? err.statusCode : 404;
   return { statusCode };
 };

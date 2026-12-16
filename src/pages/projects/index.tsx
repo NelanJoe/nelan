@@ -63,8 +63,8 @@ export default function ProjectsPage() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag, idx) => (
-                    <Badge key={idx} variant="outline">
+                  {project.tags.map((tag) => (
+                    <Badge key={tag} variant="outline">
                       {tag}
                     </Badge>
                   ))}

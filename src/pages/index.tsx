@@ -125,9 +125,9 @@ export default function Home() {
                 }
                 badge={
                   <div className="flex flex-wrap gap-2">
-                    {project.tags?.map((tag, idx) => (
+                    {project.tags?.map((tag) => (
                       <span
-                        key={idx}
+                        key={tag}
                         className="rounded-full border px-2 py-0.5 text-[10px] text-xs font-medium text-neutral-500 dark:text-neutral-400"
                       >
                         {tag}
