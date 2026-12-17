@@ -64,7 +64,7 @@ export function CopyCodeBlock({
         : "Copy code";
 
   return (
-    <pre {...props} ref={preRef} className={cn("relative", className)}>
+    <div className="relative">
       <button
         type="button"
         onClick={copyCode}
@@ -91,7 +91,9 @@ export function CopyCodeBlock({
             ? "Could not copy code."
             : ""}
       </span>
-      {children}
-    </pre>
+      <pre {...props} ref={preRef} className={cn(className)}>
+        {children}
+      </pre>
+    </div>
   );
 }
